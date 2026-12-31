@@ -1,0 +1,301 @@
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: #101528;
+  color: white;
+  font: 16px system-ui;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+}
+[hidden] {
+  display: none !important;
+}
+#world,
+#menu,
+#hud {
+  position: fixed;
+  inset: 0;
+}
+#world {
+  z-index: -1;
+}
+#menu {
+  background: linear-gradient(90deg, #0a1022ef, #101329b0 32%, transparent 74%);
+  display: flex;
+  align-items: center;
+  padding-left: 8vw;
+}
+section {
+  width: min(340px, 85vw);
+  max-height: 100dvh;
+  overflow: auto;
+  padding: 24px 0;
+}
+section,
+section *,
+aside,
+aside * {
+  touch-action: pan-y;
+}
+.brand,
+.row,
+#colors,
+#dock,
+#top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand,
+label {
+  letter-spacing: 2px;
+  font-weight: 750;
+  font-size: 12px;
+}
+.brand {
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+h1 {
+  font-size: clamp(46px, 6vw, 82px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 7vh 0 0;
+}
+span,
+small {
+  color: #baf3cf;
+}
+p {
+  color: #d6d8e7;
+  margin: 12px 0 28px;
+}
+input,
+button,
+select,
+aside,
+#invite,
+#toast {
+  border-radius: 16px;
+  background: #161d33db;
+  border: 1px solid #ffffff36;
+  color: white;
+  font: inherit;
+  padding: 14px;
+  backdrop-filter: blur(15px);
+}
+input,
+select {
+  width: 100%;
+  margin: 8px 0;
+  min-width: 0;
+  font: 16px system-ui;
+  user-select: text;
+}
+input::placeholder {
+  color: #c0bfd3;
+}
+button {
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover {
+  border-color: white;
+}
+button:active {
+  transform: scale(0.95);
+}
+.primary,
+.on,
+#yes {
+  background: #baf3cf;
+  color: #112726;
+}
+.primary,
+#solo {
+  width: 100%;
+}
+b {
+  float: right;
+}
+#solo {
+  background: transparent;
+  border: 0;
+}
+#colors {
+  margin: 10px 0 24px;
+  gap: 15px;
+}
+#colors button {
+  border: 0;
+  border-radius: 50%;
+  padding: 13px;
+}
+.selected {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+#status {
+  display: block;
+  text-align: center;
+}
+#hud {
+  pointer-events: none;
+}
+#hud > * {
+  position: absolute;
+  pointer-events: auto;
+}
+#top {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+#view {
+  margin-left: auto;
+}
+#pad {
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  bottom: 36px;
+  left: 5vw;
+  background: #10193166;
+  border: 2px solid #fff5;
+  display: grid;
+  place-items: center;
+}
+i {
+  background: #fff9;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+#actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  bottom: 30px;
+  right: 3vw;
+}
+#actions button {
+  height: 58px;
+  padding: 8px;
+}
+#jump {
+  font-size: 24px;
+}
+#dock,
+#invite,
+#toast {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  white-space: nowrap;
+}
+#toast {
+  position: fixed;
+  bottom: auto;
+  top: 18%;
+  pointer-events: none;
+  text-align: center;
+  white-space: normal;
+  width: max-content;
+  max-width: 90vw;
+}
+#invite {
+  bottom: 40%;
+}
+aside {
+  right: 10px;
+  top: 10px;
+  width: min(340px, 95vw);
+  max-height: 92dvh;
+  overflow: auto;
+  background: #0f172df5;
+}
+#close {
+  float: right;
+}
+#preview {
+  top: 80px;
+  left: 12px;
+  width: 144px;
+}
+video,
+#preview canvas {
+  transform: scaleX(-1);
+  width: 100%;
+  border-radius: 14px;
+}
+#preview canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: calc(100% - 42px);
+}
+#cal {
+  padding: 6px;
+  width: 100%;
+}
+@media (max-width: 720px) {
+  #menu {
+    background: linear-gradient(0deg, #080e20fa, #101528b0 56%, transparent);
+    align-items: end;
+  }
+  h1 {
+    margin-top: 16px;
+  }
+  #dock {
+    bottom: 10px;
+  }
+  #pad,
+  #actions {
+    bottom: 78px;
+  }
+  #top,
+  #dock {
+    gap: 4px;
+  }
+  #hud button {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+  #invite {
+    white-space: normal;
+    width: 85%;
+  }
+}
+@media (max-height: 550px) {
+  section {
+    width: 290px;
+    padding: 10px 0;
+  }
+  h1 {
+    margin: 10px 0;
+    font-size: 36px;
+  }
+  section p,
+  section label,
+  section small {
+    font-size: 0;
+    margin: 0;
+  }
+  input,
+  button {
+    padding: 9px;
+  }
+  #colors {
+    margin: 4px 0 12px;
+  }
+  #preview {
+    left: 24%;
+    width: 100px;
+    top: 56px;
+  }
+}

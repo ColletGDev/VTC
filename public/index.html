@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="az">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+  /><title>Virtual Touch · Qar evi</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "/three/three.module.js" } }
+  </script>
+  <body>
+    <div id="menu">
+      <section>
+        <div class="brand">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            stroke="#baf3cf"
+            stroke-width="4"
+            fill="none"
+          >
+            <rect
+              x="9"
+              y="3"
+              width="12"
+              height="29"
+              rx="6"
+              transform="rotate(-32 15 17)"
+            />
+            <rect
+              x="16"
+              y="3"
+              width="12"
+              height="29"
+              rx="6"
+              transform="rotate(32 22 17)"
+            />
+          </svg>
+          VIRTUAL TOUCH
+        </div>
+        <h1>Qar evi<span>.</span></h1>
+        <p>Dostlarınla eyni məkanda görüş.</p>
+        <label
+          >OYUNÇU ADI<input
+            id="nick"
+            maxlength="16"
+            placeholder="Adını yaz"
+            value="Ramal"
+        /></label>
+        <div id="colors"></div>
+        <button class="primary" id="create">Otaq yarat <b>↗</b></button>
+        <div class="row">
+          <input
+            autocapitalize="characters"
+            id="code"
+            maxlength="8"
+            placeholder="Otaq kodu"
+          /><button id="join">Qoşul</button>
+        </div>
+        <button id="solo">Tək məşq et</button>
+        <small id="status">Bağlantı qurulur…</small>
+      </section>
+    </div>
+    <div id="hud" hidden>
+      <div id="top">
+        <button id="room"></button><button id="people"></button
+        ><button id="view">TPS</button><button id="settings">⚙</button
+        ><button id="exit">Çıx</button>
+      </div>
+      <div id="pad"><i></i></div>
+      <div id="actions">
+        <button id="jump">↑</button><button id="wave">👋</button
+        ><button id="ball">Top</button><button id="hand">Əl tut</button>
+      </div>
+      <div id="dock">
+        <button id="cam">Kamera</button><button id="mic">Mikrofon</button
+        ><button id="sit">Otur</button><button id="light">☼</button>
+      </div>
+      <div id="invite" hidden>
+        <span id="who"></span> <button id="yes">Qəbul et</button>
+        <button id="no">Yox</button>
+      </div>
+      <div id="preview" hidden>
+        <video muted playsinline></video
+        ><canvas width="320" height="240"></canvas
+        ><button id="cal">Kalibrlə</button>
+      </div>
+      <aside hidden id="panel">
+        <button id="close">×</button>
+        <h3>Ayarlar</h3>
+        <label
+          >Həssaslıq<input type="range" min="1" max="10" value="5" id="sens"
+        /></label>
+        <label
+          >Qrafika<select id="quality">
+            <option>Aşağı</option>
+            <option selected>Orta</option>
+            <option>Yüksək</option>
+          </select></label
+        >
+        <label
+          >İzləmə<select id="mode">
+            <option>İki əl</option>
+            <option>Əllər + üz + bədən</option>
+          </select></label
+        >
+        <small
+          >Rejimi dəyişəndən sonra kameranı yenidən aç. Kalibrləmək üçün
+          əllərini sinə hündürlüyündə saxla.</small
+        >
+        <p>WASD · Shift · Space · V · H · M · E (top) · F (əl tut)</p>
+        <small
+          >Ətrafa baxmaq üçün ekranı sürüşdür. Topun yanında baş və şəhadət
+          barmağını birləşdirib aç.</small
+        >
+        <label
+          ><input style="width: auto" type="checkbox" id="relay" /> Səsi
+          serverlə göndər</label
+        >
+        <small style="display: block; margin: 10px 0"
+          >Birbaşa səs işləmirsə seç. Səs oyun serverindən keçəcək. Hər danışan
+          özündə aktivləşdirir.</small
+        >
+        <button id="mirror">Güzgü</button><button id="paint">Havada çək</button
+        ><button id="photo">Şəkil çək</button>
+        <div id="list"></div>
+        <small id="fps"></small>
+      </aside>
+    </div>
+    <div id="toast" hidden></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
